@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/serl/serl-icon-green.png" alt="SERL logo" width="86%">
+  <img src="./docs/serl/serl_icon.png" alt="SERL logo" width="30%">
 </p>
 
 # SERL: Selective Hindsight Distillation for Long-Horizon LLM Agents
@@ -7,8 +7,6 @@
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"></a>
   <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.12-blue.svg" alt="Python">
-  <img src="https://img.shields.io/badge/Tasks-ALFWorld%20%7C%20WebShop-0ea5e9.svg" alt="Tasks">
-  <img src="https://img.shields.io/badge/Base-veRL-64748b.svg" alt="veRL">
 </p>
 
 <p align="center">
@@ -30,9 +28,9 @@ Main entrypoints:
 - `recipe/serl/run_alfworld.sh`
 - `recipe/serl/run_webshop.sh`
 
-## 📰 News
+## 📣 What's New
 
-- **[2026.05]** SERL is released with training recipes for ALFWorld and WebShop.
+- **[2026.05.12]** SERL is released with training recipes for ALFWorld and WebShop.
 
 ## ✨ Highlights
 
@@ -57,10 +55,6 @@ Figure 1 illustrates the feedback design. SERL can draw feedback from the curren
 
 Figure 2 shows the selective distillation objective. Teacher-student probability gaps are converted into bounded action-token weights. Thinking tokens are masked from teacher reweighting, while action tokens are promoted, suppressed, or kept unchanged according to the teacher signal.
 
-Original figure PDFs are kept for high-resolution use:
-
-- [Figure 1 PDF](./docs/serl/Figure1.pdf)
-- [Figure 2 PDF](./docs/serl/Figure2.pdf)
 
 ## 🗂️ Repository Layout
 
@@ -332,44 +326,10 @@ TRAJECTORY_FORMAT=response bash recipe/serl/run_alfworld.sh
 TRAJECTORY_FORMAT=observation_action bash recipe/serl/run_webshop.sh
 ```
 
-## 📊 Default Training Settings
-
-| Setting | ALFWorld | WebShop |
-| --- | ---: | ---: |
-| Base model | Qwen2.5-7B-Instruct | Qwen2.5-7B-Instruct |
-| Rollout group size | 8 | 8 |
-| Learning rate | `1e-6` | `1e-6` |
-| Max environment steps | 50 | 15 |
-| PPO mini-batch size | 256 | 64 |
-| PPO micro-batch size per GPU | 32 | 8 |
-| Initial distillation coefficient | 0.5 | 0.5 |
-| Decay steps | 50 | 50 |
-| Weight clip | 0.2 | 0.2 |
-| Teacher sync interval | 10 | 10 |
-
-The scripts expose common settings through environment variables:
-
-| Variable | Default |
-| --- | --- |
-| `MODEL_PATH` | `Qwen/Qwen2.5-7B-Instruct` |
-| `TRAIN_FILE` | `~/data/serl/text/train.parquet` |
-| `VAL_FILE` | `~/data/serl/text/test.parquet` |
-| `OUTPUT_ROOT` | `./outputs/<env>` |
-| `SAMPLING_MODE` | `immediate_feedback` |
-| `TRAJECTORY_FORMAT` | `response` |
-| `N_GPUS_PER_NODE` | `8` |
-| `TENSOR_MODEL_PARALLEL_SIZE` | `2` |
-| `GROUP_SIZE` | `8` |
-
-## 👥 Contributors
-
-- LyuTianyi
-- Li Xiaozhe
-
 ## ✏️ Citation
 
 BibTeX will be added when the paper metadata is public.
 
 ## 🙏 Acknowledgement
 
-SERL is implemented on top of [veRL](https://github.com/volcengine/verl). The environment integrations build on [ALFWorld](https://github.com/alfworld/alfworld) and [WebShop](https://github.com/princeton-nlp/WebShop). We thank the authors and contributors of these projects.
+SERL is implemented on top of [verl-agent](https://github.com/langfengq/verl-agent). The environment integrations build on [ALFWorld](https://github.com/alfworld/alfworld) and [WebShop](https://github.com/princeton-nlp/WebShop). We thank the authors and contributors of these projects.
