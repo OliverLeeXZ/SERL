@@ -326,9 +326,21 @@ TRAJECTORY_FORMAT=response bash recipe/serl/run_alfworld.sh
 TRAJECTORY_FORMAT=observation_action bash recipe/serl/run_webshop.sh
 ```
 
-## ✏️ Citation
+## 🖊️ Citation
 
-BibTeX will be added when the paper metadata is public.
+If you find this work helpful, please consider to **star🌟** this repo and cite this paper. Thanks for your support!
+
+```bib
+@misc{serl,
+      title={What and When to Distill: Selective Hindsight Distillation for Multi-Turn Agents}, 
+      author={Xiaozhe Li and Tianyi Lyu and Yang Li and Yichuan Ma and Peiji Li and Linyang Li and Qipeng Guo and Dahua Lin and Kai Chen},
+      year={2026},
+      eprint={2605.19447},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2605.19447}, 
+}
+```
 
 ## 🙏 Acknowledgement
 
