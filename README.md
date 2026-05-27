@@ -5,39 +5,24 @@
 # SERL: Selective Hindsight Distillation for Long-Horizon LLM Agents
 
 <p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"></a>
-  <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.12-blue.svg" alt="Python">
-</p>
-
-<p align="center">
-  <a href="#"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv"></a>
-  <a href="#"><img src="https://img.shields.io/badge/GitHub-Code-181717.svg" alt="GitHub"></a>
+  <a href="https://arxiv.org/abs/2605.19447"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://github.com/OliverLeeXZ/SERL"><img src="https://img.shields.io/badge/GitHub-Code-181717.svg" alt="GitHub"></a>
   <a href="#"><img src="https://img.shields.io/badge/Twitter%2FX-Thread-000000.svg" alt="Twitter/X"></a>
   <a href="#"><img src="https://img.shields.io/badge/Hugging%20Face-Project-ffcc4d.svg" alt="Hugging Face"></a>
 </p>
 
 SERL is a reinforcement-learning recipe for text-based LLM agents. It uses multi-feedback from agent-environment rollouts to build a teacher signal, then applies that signal selectively to action tokens while leaving chain-of-thought and formatting tokens under the original GRPO objective.
 
-This release focuses on two long-horizon agent environments:
-
-- ALFWorld
-- WebShop
-
-Main entrypoints:
-
-- `recipe/serl/run_alfworld.sh`
-- `recipe/serl/run_webshop.sh`
-
 ## 📣 What's New
 
-- **[2026.05.12]** SERL is released with training recipes for ALFWorld and WebShop.
+- **[2025.6.10]** Our SERL Paper is released! Check it at 📃[Arxiv](https://arxiv.org/abs/2605.19447) !
+- **[2026.05.12]** We release training code!
 
 ## ✨ Highlights
 
 1. **Multi-feedback hindsight signal.** SERL can condition the teacher on immediate feedback, next observation, future trajectory, successful trajectory, current trajectory, or combinations of these signals.
 2. **Action-token-only distillation.** The teacher signal reweights action tokens, while thinking tokens keep the normal GRPO full-response credit. This matches the method design in which feedback should guide what the agent does, not overwrite every reasoning token.
 3. **Flexible feedback granularity.** SERL supports step-level feedback and anchor-level variants that group semantically related states before applying hindsight feedback.
-4. **Practical agent recipes.** The repository keeps a compact open-source surface: one ALFWorld script, one WebShop script, and a single SERL config.
 
 ## 🧭 Method Overview
 
@@ -55,24 +40,11 @@ Figure 1 illustrates the feedback design. SERL can draw feedback from the curren
 
 Figure 2 shows the selective distillation objective. Teacher-student probability gaps are converted into bounded action-token weights. Thinking tokens are masked from teacher reweighting, while action tokens are promoted, suppressed, or kept unchanged according to the teacher signal.
 
+## ⚙️ Qucik Configuration
 
-## 🗂️ Repository Layout
+### 🧱 Installation
 
-```text
-recipe/serl/                         SERL training recipe, config, trainer, and launch scripts
-recipe/serl/run_alfworld.sh          ALFWorld launch script
-recipe/serl/run_webshop.sh           WebShop launch script
-agent_system/environments/           Multi-turn agent environment wrappers
-judge_utils/                         Utilities for LLM-judged feedback
-examples/data_preprocess/prepare.py  Text-mode parquet preparation
-docs/serl/                           SERL logo and paper figures
-```
-
-## ⚙️ Installation
-
-### 🧱 Base Runtime
-
-Create the base SERL environment from the repository root:
+Create the base SERL environment from the veRL:
 
 ```bash
 conda create -n serl python==3.12 -y
